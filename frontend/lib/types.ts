@@ -10,6 +10,7 @@ export interface Flight {
   layovers: string;
   layover_count: number;
   duration_minutes: number | null;
+  booking_token: string;
   link: string;
   scraped_at: string;
 }

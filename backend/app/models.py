@@ -18,6 +18,7 @@ class Flight(Base):
     layovers: Mapped[str] = mapped_column(String(200), default="")
     layover_count: Mapped[int] = mapped_column(Integer, default=0)
     duration_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    booking_token: Mapped[str] = mapped_column(Text, default="")
     link: Mapped[str] = mapped_column(Text, default="")
     scraped_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 

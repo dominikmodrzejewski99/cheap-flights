@@ -16,6 +16,7 @@ class FlightOut(BaseModel):
     layovers: str
     layover_count: int
     duration_minutes: int | None
+    booking_token: str
     link: str
     scraped_at: datetime
 

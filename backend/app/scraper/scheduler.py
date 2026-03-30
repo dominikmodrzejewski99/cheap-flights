@@ -51,6 +51,7 @@ def scan_route(origin: str, destination: str, search_dates: list[date], exclude_
                 layovers=f.get("layovers", ""),
                 layover_count=f.get("layover_count", 0),
                 duration_minutes=f.get("duration_minutes"),
+                booking_token=f.get("booking_token", ""),
                 link=f.get("link", ""),
                 scraped_at=datetime.utcnow(),
             )

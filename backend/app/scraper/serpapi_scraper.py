@@ -20,8 +20,13 @@ def parse_serpapi_response(data: dict, origin: str, destination: str) -> list[di
                 dep_info = segments[0].get("departure_airport", {})
                 dep_date = dep_info.get("time", "")[:10] if dep_info.get("time") else ""
 
-            # Build Google Flights link
-            link = f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{destination}&curr=PLN"
+            booking_token = item.get("booking_token", "")
+
+            # Build Google Flights booking link with token if available
+            if booking_token:
+                link = f"https://www.google.com/travel/flights/booking?tfs={booking_token}&curr=PLN&hl=pl"
+            else:
+                link = f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{destination}+on+{dep_date}&curr=PLN&hl=pl"
 
             flights.append({
                 "origin": origin,
@@ -33,7 +38,7 @@ def parse_serpapi_response(data: dict, origin: str, destination: str) -> list[di
                 "layover_count": len(layover_ids),
                 "duration_minutes": item.get("total_duration", 0),
                 "departure_date": dep_date,
-                "booking_token": item.get("booking_token", ""),
+                "booking_token": booking_token,
                 "link": link,
             })
     return flights
