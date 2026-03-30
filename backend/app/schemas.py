@@ -104,3 +104,4 @@ class ScraperStatusOut(BaseModel):
     next_scan_at: datetime | None
     routes_count: int
     last_error: str | None
+    api_calls_used: int = 0

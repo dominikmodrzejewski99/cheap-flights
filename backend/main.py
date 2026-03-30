@@ -18,7 +18,11 @@ async def lifespan(app):
     seed_all(db)
     db.close()
     logger.info("Database initialized and seeded")
-    start_scheduler()
+    # Scheduler NOT auto-started to conserve API calls (250 limit)
+    # Use POST /scraper/scan-route?origin=WAW to test single route (1 call)
+    # Use POST /scraper/scan to trigger full scan manually
+    # Uncomment below to enable automatic scanning:
+    # start_scheduler()
 
     yield
 

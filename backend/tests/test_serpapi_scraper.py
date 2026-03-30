@@ -48,6 +48,7 @@ def test_parse_serpapi_response():
     assert flights[0]["airline"] == "Qatar Airways"
     assert flights[0]["layovers"] == "DOH"
     assert flights[0]["layover_count"] == 1
+    assert flights[0]["link"] != ""
     assert flights[1]["price"] == 1560
     assert flights[1]["layovers"] == ""
     assert flights[1]["layover_count"] == 0

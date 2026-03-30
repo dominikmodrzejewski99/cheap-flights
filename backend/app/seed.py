@@ -39,7 +39,9 @@ def seed_airports(db: Session) -> None:
     existing = {a.iata_code for a in db.query(Airport).all()}
     for iata, name, country, region in AIRPORTS:
         if iata not in existing:
-            db.add(Airport(iata_code=iata, name=name, country=country, region=region, is_active=True))
+            # Only Polish airports active by default to conserve API calls
+            is_active = region in ("poland", "destination")
+            db.add(Airport(iata_code=iata, name=name, country=country, region=region, is_active=is_active))
     db.commit()
 
 
