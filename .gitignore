@@ -2,3 +2,8 @@
 __pycache__/
 node_modules/
 .env
+.idea/
+.claude/
+*.db
+design-system/
+curl
