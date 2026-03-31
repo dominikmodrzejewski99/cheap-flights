@@ -7,42 +7,46 @@ logger = logging.getLogger(__name__)
 # Airline name -> booking search URL builder
 # Each returns a URL with origin, destination, date pre-filled
 AIRLINE_BOOKING_URLS = {
-    "LOT": lambda o, d, dt: f"https://www.lot.com/pl/pl/booking/flights/search/{o}/{d}/{dt}/1/0/0/Economy",
+    # Verified with Selenium headless browser 2026-03-31
+    "LOT": lambda o, d, dt: f"https://www.lot.com/pl/pl/#/booking/search/{o}/{d}/{dt}/1/0/0/Economy",
     "Lufthansa": lambda o, d, dt: f"https://www.lufthansa.com/pl/pl/flight-search?searchType=ONEWAY&cbm=eco&paxCombination=1,0,0,0&from={o}&to={d}&outDate={dt}",
     "Air France": lambda o, d, dt: f"https://wwws.airfrance.pl/search/open-dates?pax=1:0:0:0:0:0:0:0&cabinClass=ECONOMY&activeConnection=0&connections={o}>{d}:{dt}",
-    "Emirates": lambda o, d, dt: f"https://www.emirates.com/pl/polish/book/flights/?from={o}&to={d}&departing={dt}&pax=1&class=economy",
-    "Finnair": lambda o, d, dt: f"https://www.finnair.com/pl-pl/flights/{o}-{d}?adults=1&departureDate={dt}&cabin=economy",
-    "Qatar Airways": lambda o, d, dt: f"https://www.qatarairways.com/pl-pl/booking/book-a-trip.html?from={o}&to={d}&departing={dt}&adults=1&children=0&infants=0&travel-class=Economy",
-    "Turkish Airlines": lambda o, d, dt: f"https://www.turkishairlines.com/pl-int/flights/?origin={o}&destination={d}&departureDate={dt}&adult=1",
+    "Emirates": lambda o, d, dt: f"https://www.emirates.com/pl/polish/book/?from={o}&to={d}&departing={dt}&pax=1&class=Economy",
+    "Finnair": lambda o, d, dt: f"https://www.finnair.com/pl-pl/search?adults=1&children=0&infants=0&tripType=ONE_WAY&origin={o}&destination={d}&departureDate={dt}&cabin=economy",
+    "Qatar Airways": lambda o, d, dt: f"https://booking.qatarairways.com/nsp/views/showBooking.action?from={o}&to={d}&departing={dt}&adults=1&children=0&infants=0&trip=O&class=E",
+    "Turkish Airlines": lambda o, d, dt: f"https://www.turkishairlines.com/en-int/flights/booking/",
     "KLM": lambda o, d, dt: f"https://www.klm.pl/search/open-dates?pax=1:0:0:0:0:0:0:0&cabinClass=ECONOMY&activeConnection=0&connections={o}>{d}:{dt}",
-    "Swiss": lambda o, d, dt: f"https://www.swiss.com/pl/pl/flight-search?searchType=ONEWAY&cbm=eco&paxCombination=1,0,0,0&from={o}&to={d}&outDate={dt}",
-    "Austrian": lambda o, d, dt: f"https://www.austrian.com/pl/pl/flight-search?searchType=ONEWAY&cbm=eco&paxCombination=1,0,0,0&from={o}&to={d}&outDate={dt}",
+    "Swiss": lambda o, d, dt: f"https://www.swiss.com/ch/en/book",
+    "Austrian": lambda o, d, dt: f"https://www.austrian.com/pl/en/book?origin={o}&destination={d}&outDate={dt}&adults=1&tripType=oneWay&cabin=economy",
     "SAS": lambda o, d, dt: f"https://www.flysas.com/pl-pl/book/flights/?from={o}&to={d}&outDate={dt}&adt=1",
     "Wizz Air": lambda o, d, dt: f"https://wizzair.com/pl-pl/booking/select-flight/{o}/{d}/{dt}",
     "Ryanair": lambda o, d, dt: f"https://www.ryanair.com/pl/pl/trip/flights/select?adults=1&origin={o}&destination={d}&dateOut={dt}",
     "Oman Air": lambda o, d, dt: f"https://www.omanair.com/book?origin={o}&destination={d}&departureDate={dt}&adults=1",
-    "Scoot": lambda o, d, dt: f"https://www.flyscoot.com/en/booking/search?origin={o}&destination={d}&departureDate={dt}&adults=1",
     "Thai Airways": lambda o, d, dt: f"https://www.thaiairways.com/en_GB/booking/flight_search.page?from={o}&to={d}&departDate={dt}&adult=1",
-    "Condor": lambda o, d, dt: f"https://www.condor.com/pl/flights/{o}-{d}/{dt}/economy/1-adult",
 }
 
 
-def _build_airline_link(airline: str, origin: str, destination: str, dep_date: str) -> str:
+def _build_airline_link(airline: str, origin: str, destination: str, dep_date: str, booking_token: str = "") -> str:
     """Build a direct airline booking URL, with Google Flights fallback."""
-    # Try exact match first
-    if airline in AIRLINE_BOOKING_URLS:
-        return AIRLINE_BOOKING_URLS[airline](origin, destination, dep_date)
+    airline_lower = airline.lower().strip()
+
+    # Try exact match (case-insensitive)
+    for key, builder in AIRLINE_BOOKING_URLS.items():
+        if key.lower() == airline_lower:
+            return builder(origin, destination, dep_date)
 
     # Try partial match (e.g. "LOT Polish Airlines" matches "LOT")
     for key, builder in AIRLINE_BOOKING_URLS.items():
-        if key.lower() in airline.lower() or airline.lower() in key.lower():
+        if key.lower() in airline_lower or airline_lower in key.lower():
             return builder(origin, destination, dep_date)
 
-    # Fallback: Google Flights search with specific route + date
-    return f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{destination}+on+{dep_date}&curr=PLN&hl=pl"
+    # Fallback: Google Flights with booking token for exact itinerary
+    if booking_token:
+        return f"https://www.google.com/travel/flights/booking?token={booking_token}&curr=PLN&hl=pl"
+    return f"https://www.google.com/travel/flights?q=Flights+{airline}+from+{origin}+to+{destination}+on+{dep_date}&curr=PLN&hl=pl"
 
 
-def parse_serpapi_response(data: dict, origin: str, destination: str) -> list[dict]:
+def parse_serpapi_response(data: dict, origin: str, destination: str, outbound_date: str = "") -> list[dict]:
     """Parse SerpAPI Google Flights response into flat flight dicts."""
     flights = []
     for group_key in ("best_flights", "other_flights"):
@@ -51,14 +55,16 @@ def parse_serpapi_response(data: dict, origin: str, destination: str) -> list[di
             segments = item.get("flights", [])
             airline = segments[0]["airline"] if segments else "Unknown"
 
-            # Extract departure date from first segment
+            # Extract departure date from first segment, fall back to search date
             dep_date = ""
             if segments:
                 dep_info = segments[0].get("departure_airport", {})
                 dep_date = dep_info.get("time", "")[:10] if dep_info.get("time") else ""
+            if not dep_date:
+                dep_date = outbound_date
 
             booking_token = item.get("booking_token", "")
-            link = _build_airline_link(airline, origin, destination, dep_date)
+            link = _build_airline_link(airline, origin, destination, dep_date, booking_token)
 
             flights.append({
                 "origin": origin,
@@ -106,7 +112,7 @@ def search_flights_serpapi(origin: str, destination: str, outbound_date: str, re
             logger.error(f"SerpAPI returned error: {data['error']}")
             return []
 
-        flights = parse_serpapi_response(data, origin, destination)
+        flights = parse_serpapi_response(data, origin, destination, outbound_date)
         logger.info(f"SerpAPI: {len(flights)} flights for {origin}->{destination} on {outbound_date}")
         return flights
     except Exception as e:
