@@ -5,14 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { getSettings, updateSettings } from "@/lib/api";
-import { Save, Send } from "lucide-react";
+import { Check } from "lucide-react";
 
 const INTERVALS = [
-  { value: 15, label: "15 min" },
-  { value: 30, label: "30 min" },
-  { value: 60, label: "1 godz." },
-  { value: 120, label: "2 godz." },
-  { value: 240, label: "4 godz." },
+  { value: 15, label: "15m" },
+  { value: 30, label: "30m" },
+  { value: 60, label: "1h" },
+  { value: 120, label: "2h" },
+  { value: 240, label: "4h" },
 ];
 
 export default function SettingsPage() {
@@ -55,85 +55,87 @@ export default function SettingsPage() {
   }
 
   async function handleTestEmail() {
-    // Save first, then the user can check their inbox
     await handleSave();
-    alert("Ustawienia zapisane. Testowy email zostanie wysłany przy następnym skanowaniu.");
+    alert("Ustawienia zapisane. Testowy email zostanie wyslany przy nastepnym skanowaniu.");
   }
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <h1 className="text-2xl font-bold font-mono">Ustawienia</h1>
-        <div className="bg-[#111118] rounded-xl p-6 border border-white/6 animate-pulse h-96" />
+      <div className="space-y-8 max-w-xl">
+        <div className="h-5 w-32 bg-[#1e1e26] rounded animate-pulse" />
+        <div className="h-80 bg-[#1e1e26] rounded-lg animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 max-w-2xl">
-      <h1 className="text-2xl font-bold font-mono">Ustawienia</h1>
+    <div className="space-y-10 max-w-xl">
+      <div>
+        <h1 className="text-lg font-semibold text-[#e4e4ec]">Ustawienia</h1>
+        <p className="text-[13px] text-[#6b6b7b] mt-0.5">SMTP i interwaly skanowania</p>
+      </div>
 
-      <div className="bg-[#111118] rounded-xl p-6 border border-white/6 space-y-5">
-        <h2 className="text-lg font-semibold font-mono">Konfiguracja SMTP</h2>
+      <div className="space-y-5">
+        <h2 className="text-[13px] font-medium text-[#6b6b7b] uppercase tracking-wider">SMTP</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <Label className="text-[#94A3B8] text-sm">Host SMTP</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Host</Label>
             <Input
               value={form.smtp_host}
               onChange={(e) => setForm({ ...form, smtp_host: e.target.value })}
-              className="mt-1 bg-[#0A0A0F] border-white/6 focus:border-[#3B82F6]"
+              className="mt-1.5 bg-[#18181e] border-[#232330] focus:border-[#6b6b7b] text-[13px]"
             />
           </div>
           <div>
-            <Label className="text-[#94A3B8] text-sm">Port</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Port</Label>
             <Input
               type="number"
               value={form.smtp_port}
               onChange={(e) => setForm({ ...form, smtp_port: Number(e.target.value) })}
-              className="mt-1 bg-[#0A0A0F] border-white/6 focus:border-[#3B82F6]"
+              className="mt-1.5 bg-[#18181e] border-[#232330] focus:border-[#6b6b7b] text-[13px]"
             />
           </div>
           <div>
-            <Label className="text-[#94A3B8] text-sm">Email nadawcy</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Email nadawcy</Label>
             <Input
               value={form.smtp_user}
               onChange={(e) => setForm({ ...form, smtp_user: e.target.value })}
-              className="mt-1 bg-[#0A0A0F] border-white/6 focus:border-[#3B82F6]"
+              className="mt-1.5 bg-[#18181e] border-[#232330] focus:border-[#6b6b7b] text-[13px]"
             />
           </div>
           <div>
-            <Label className="text-[#94A3B8] text-sm">Hasło</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Haslo</Label>
             <Input
               type="password"
               value={form.smtp_password}
               onChange={(e) => setForm({ ...form, smtp_password: e.target.value })}
-              placeholder="••••••••"
-              className="mt-1 bg-[#0A0A0F] border-white/6 focus:border-[#3B82F6]"
+              placeholder="********"
+              className="mt-1.5 bg-[#18181e] border-[#232330] focus:border-[#6b6b7b] text-[13px]"
             />
           </div>
           <div className="md:col-span-2">
-            <Label className="text-[#94A3B8] text-sm">Email odbiorcy</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Email odbiorcy</Label>
             <Input
               value={form.smtp_to}
               onChange={(e) => setForm({ ...form, smtp_to: e.target.value })}
-              className="mt-1 bg-[#0A0A0F] border-white/6 focus:border-[#3B82F6]"
+              className="mt-1.5 bg-[#18181e] border-[#232330] focus:border-[#6b6b7b] text-[13px]"
             />
           </div>
         </div>
       </div>
 
-      <div className="bg-[#111118] rounded-xl p-6 border border-white/6 space-y-4">
-        <h2 className="text-lg font-semibold font-mono">Interwał skanowania</h2>
-        <div className="flex flex-wrap gap-2">
+      <div className="border-t border-[#232330] pt-8 space-y-4">
+        <h2 className="text-[13px] font-medium text-[#6b6b7b] uppercase tracking-wider">Interwal skanowania</h2>
+        <div className="flex gap-1.5">
           {INTERVALS.map((iv) => (
             <button
               key={iv.value}
               onClick={() => setForm({ ...form, scan_interval_minutes: iv.value })}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer ${
+              className={`px-3 py-1.5 rounded text-[12px] font-medium transition-colors duration-100 cursor-pointer ${
                 form.scan_interval_minutes === iv.value
-                  ? "bg-[#3B82F6] text-white"
-                  : "bg-white/5 text-[#64748B] hover:text-[#E2E8F0]"
+                  ? "bg-[#e4e4ec] text-[#101014]"
+                  : "text-[#6b6b7b] hover:text-[#b4b4be]"
               }`}
             >
               {iv.label}
@@ -142,17 +144,20 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <div className="flex gap-3">
-        <Button onClick={handleSave} className="bg-[#3B82F6] hover:bg-[#2563EB] cursor-pointer" disabled={saving}>
-          <Save className="w-4 h-4 mr-2" />
-          {saved ? "Zapisano!" : saving ? "Zapisywanie..." : "Zapisz ustawienia"}
+      <div className="border-t border-[#232330] pt-6 flex gap-3">
+        <Button
+          onClick={handleSave}
+          disabled={saving}
+          className="bg-[#e4e4ec] text-[#101014] hover:bg-[#d1d1db] text-[13px] font-medium cursor-pointer h-9 px-4"
+        >
+          {saved ? <><Check className="w-3.5 h-3.5 mr-1.5" /> Zapisano</> : saving ? "Zapisywanie..." : "Zapisz"}
         </Button>
         <Button
           variant="outline"
           onClick={handleTestEmail}
-          className="border-white/10 hover:bg-white/5 cursor-pointer"
+          className="border-[#232330] text-[#b4b4be] hover:bg-[#1e1e26] text-[13px] cursor-pointer h-9 px-4"
         >
-          <Send className="w-4 h-4 mr-2" /> Wyślij testowy email
+          Test email
         </Button>
       </div>
     </div>

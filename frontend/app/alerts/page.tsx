@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Bell, Trash2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { AlertForm } from "@/components/alert-form";
@@ -34,11 +33,11 @@ export default function AlertsPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <h1 className="text-2xl font-bold font-mono">Alerty</h1>
-        <div className="space-y-3">
+      <div className="space-y-8">
+        <div className="h-5 w-24 bg-[#1e1e26] rounded animate-pulse" />
+        <div className="space-y-2">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="bg-[#111118] rounded-xl p-5 border border-white/6 animate-pulse h-24" />
+            <div key={i} className="h-16 bg-[#1e1e26] rounded-lg animate-pulse" />
           ))}
         </div>
       </div>
@@ -46,23 +45,26 @@ export default function AlertsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold font-mono">Alerty</h1>
+        <div>
+          <h1 className="text-lg font-semibold text-[#e4e4ec]">Alerty</h1>
+          <p className="text-[13px] text-[#6b6b7b] mt-0.5">Powiadomienia o tanich lotach</p>
+        </div>
         <AlertForm onCreated={loadAlerts} />
       </div>
 
       {alerts.length === 0 ? (
-        <div className="bg-[#111118] rounded-xl p-12 border border-white/6 text-center">
-          <Bell className="w-12 h-12 text-[#64748B] mx-auto mb-4" />
-          <p className="text-[#64748B]">Brak alertów. Dodaj pierwszy alert cenowy.</p>
+        <div className="py-16 text-center">
+          <Bell className="w-8 h-8 text-[#4a4a5a] mx-auto mb-3" strokeWidth={1.5} />
+          <p className="text-[13px] text-[#6b6b7b]">Brak alertow. Dodaj pierwszy alert cenowy.</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="border border-[#232330] rounded-lg divide-y divide-[#232330]">
           {alerts.map((alert) => (
             <div
               key={alert.id}
-              className="bg-[#111118] rounded-xl p-5 border border-white/6 flex items-center justify-between transition-all duration-150 hover:border-white/10"
+              className="flex items-center justify-between px-5 py-4 hover:bg-[#1e1e26]/40 transition-colors duration-100"
             >
               <div className="flex items-center gap-4">
                 <Switch
@@ -71,31 +73,29 @@ export default function AlertsPage() {
                   className="cursor-pointer"
                 />
                 <div>
-                  <div className="font-mono font-semibold">
-                    {alert.origin} → {alert.destination}
+                  <div className="font-mono text-[13px] font-semibold text-[#e4e4ec]">
+                    {alert.origin} <span className="text-[#6b6b7b]">→</span> {alert.destination}
                   </div>
-                  <div className="text-sm text-[#64748B]">
-                    Max: {alert.max_price.toLocaleString("pl-PL")} PLN
+                  <div className="text-[12px] text-[#6b6b7b] mt-0.5">
+                    max {alert.max_price.toLocaleString("pl-PL")} PLN
                     {alert.last_triggered_at && (
-                      <span className="ml-2">
-                        • Ostatnio: {new Date(alert.last_triggered_at).toLocaleDateString("pl-PL")}
+                      <span className="ml-2 text-[#4a4a5a]">
+                        ostatnio {new Date(alert.last_triggered_at).toLocaleDateString("pl-PL")}
                       </span>
                     )}
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <Badge variant={alert.is_active ? "default" : "secondary"} className={alert.is_active ? "bg-[#22C55E]/10 text-[#22C55E] border-[#22C55E]/20" : ""}>
-                  {alert.is_active ? "Aktywny" : "Wyłączony"}
-                </Badge>
-                <Button
-                  variant="ghost"
-                  size="icon"
+              <div className="flex items-center gap-2">
+                <span className={`text-[11px] font-medium ${alert.is_active ? "text-[#16a34a]" : "text-[#4a4a5a]"}`}>
+                  {alert.is_active ? "ON" : "OFF"}
+                </span>
+                <button
                   onClick={() => handleDelete(alert.id)}
-                  className="text-[#64748B] hover:text-[#EF4444] cursor-pointer"
+                  className="p-1.5 rounded text-[#4a4a5a] hover:text-[#dc2626] transition-colors duration-100 cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
+                  <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                </button>
               </div>
             </div>
           ))}

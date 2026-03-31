@@ -6,24 +6,20 @@ interface StatCardProps {
   value: string;
   subtitle?: string;
   change?: { value: string; positive: boolean };
-  borderColor?: string;
 }
 
-export function StatCard({ icon: Icon, label, value, subtitle, change, borderColor = "#3B82F6" }: StatCardProps) {
+export function StatCard({ icon: Icon, label, value, subtitle, change }: StatCardProps) {
   return (
-    <div
-      className="bg-[#111118] rounded-xl p-5 border border-white/6 transition-all duration-200 hover:border-white/10"
-      style={{ borderLeftColor: borderColor, borderLeftWidth: 3 }}
-    >
-      <div className="flex items-center gap-2 mb-3">
-        <Icon className="w-4 h-4 text-[#64748B]" />
-        <span className="text-xs text-[#64748B] font-medium uppercase tracking-wider">{label}</span>
+    <div className="space-y-2">
+      <div className="flex items-center gap-1.5">
+        <Icon className="w-3.5 h-3.5 text-[#6b6b7b]" strokeWidth={1.5} />
+        <span className="text-[11px] text-[#6b6b7b] font-medium uppercase tracking-wider">{label}</span>
       </div>
-      <div className="font-mono text-2xl font-bold text-[#E2E8F0]">{value}</div>
-      <div className="flex items-center justify-between mt-1">
-        {subtitle && <span className="text-xs text-[#64748B]">{subtitle}</span>}
+      <div className="font-mono text-[22px] font-semibold text-[#e4e4ec] tabular-nums leading-none">{value}</div>
+      <div className="flex items-center gap-2">
+        {subtitle && <span className="text-[11px] text-[#6b6b7b]">{subtitle}</span>}
         {change && (
-          <span className={`text-xs font-medium ${change.positive ? "text-[#22C55E]" : "text-[#F59E0B]"}`}>
+          <span className={`text-[11px] font-medium font-mono ${change.positive ? "text-[#16a34a]" : "text-[#d97706]"}`}>
             {change.positive ? "\u2193" : "\u2191"} {change.value}
           </span>
         )}

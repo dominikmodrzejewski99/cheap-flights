@@ -33,14 +33,17 @@ export default function PriceHistoryPage() {
   const maxPrice = history.length > 0 ? Math.max(...history.map((h) => h.max_price)) : 0;
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold font-mono">Historia cen</h1>
+    <div className="space-y-10">
+      <div>
+        <h1 className="text-lg font-semibold text-[#e4e4ec]">Historia cen</h1>
+        <p className="text-[13px] text-[#6b6b7b] mt-0.5">Porownanie cen w czasie</p>
+      </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <select
           value={origin}
           onChange={(e) => setOrigin(e.target.value)}
-          className="bg-[#111118] border border-white/6 rounded-lg px-3 py-2 text-sm cursor-pointer focus:border-[#3B82F6] focus:outline-none"
+          className="bg-[#18181e] border border-[#232330] rounded-md px-3 py-1.5 text-[13px] cursor-pointer focus:border-[#6b6b7b] focus:outline-none text-[#b4b4be]"
         >
           {airports.map((a) => (
             <option key={a.iata_code} value={a.iata_code}>
@@ -48,64 +51,64 @@ export default function PriceHistoryPage() {
             </option>
           ))}
         </select>
-        <span className="text-[#64748B] self-center">→</span>
+        <span className="text-[#4a4a5a] text-sm">→</span>
         <select
           value={destination}
           onChange={(e) => setDestination(e.target.value)}
-          className="bg-[#111118] border border-white/6 rounded-lg px-3 py-2 text-sm cursor-pointer focus:border-[#3B82F6] focus:outline-none"
+          className="bg-[#18181e] border border-[#232330] rounded-md px-3 py-1.5 text-[13px] cursor-pointer focus:border-[#6b6b7b] focus:outline-none text-[#b4b4be]"
         >
-          <option value="BKK">BKK - Bangkok Suvarnabhumi</option>
-          <option value="DMK">DMK - Bangkok Don Mueang</option>
+          <option value="BKK">BKK - Suvarnabhumi</option>
+          <option value="DMK">DMK - Don Mueang</option>
         </select>
       </div>
 
-      <div className="bg-[#111118] rounded-xl p-6 border border-white/6">
+      <div>
         {loading ? (
-          <div className="h-[300px] animate-pulse rounded-lg bg-white/5" />
+          <div className="h-[260px] animate-pulse rounded-lg bg-[#1e1e26]" />
         ) : (
           <PriceChart data={history} period={period} onPeriodChange={setPeriod} />
         )}
       </div>
 
       {history.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#111118] rounded-xl p-5 border border-white/6 text-center">
-            <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Minimum</div>
-            <div className="font-mono text-xl font-bold text-[#22C55E]">{minPrice.toLocaleString("pl-PL")} PLN</div>
+        <div className="grid grid-cols-3 gap-px bg-[#232330] rounded-lg overflow-hidden">
+          <div className="bg-background px-5 py-4">
+            <div className="text-[11px] text-[#6b6b7b] uppercase tracking-wider mb-1">Min</div>
+            <div className="font-mono text-lg font-semibold text-[#16a34a] tabular-nums">{minPrice.toLocaleString("pl-PL")} <span className="text-[11px] text-[#6b6b7b] font-normal">PLN</span></div>
           </div>
-          <div className="bg-[#111118] rounded-xl p-5 border border-white/6 text-center">
-            <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Średnia</div>
-            <div className="font-mono text-xl font-bold text-[#3B82F6]">{avgPrice.toLocaleString("pl-PL")} PLN</div>
+          <div className="bg-background px-5 py-4">
+            <div className="text-[11px] text-[#6b6b7b] uppercase tracking-wider mb-1">Avg</div>
+            <div className="font-mono text-lg font-semibold text-[#e4e4ec] tabular-nums">{avgPrice.toLocaleString("pl-PL")} <span className="text-[11px] text-[#6b6b7b] font-normal">PLN</span></div>
           </div>
-          <div className="bg-[#111118] rounded-xl p-5 border border-white/6 text-center">
-            <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Maksimum</div>
-            <div className="font-mono text-xl font-bold text-[#F59E0B]">{maxPrice.toLocaleString("pl-PL")} PLN</div>
+          <div className="bg-background px-5 py-4">
+            <div className="text-[11px] text-[#6b6b7b] uppercase tracking-wider mb-1">Max</div>
+            <div className="font-mono text-lg font-semibold text-[#d97706] tabular-nums">{maxPrice.toLocaleString("pl-PL")} <span className="text-[11px] text-[#6b6b7b] font-normal">PLN</span></div>
           </div>
         </div>
       )}
 
       {history.length > 0 && (
-        <div className="bg-[#111118] rounded-xl p-6 border border-white/6">
-          <h2 className="text-lg font-semibold font-mono mb-4">Dzienne dane</h2>
-          <div className="rounded-xl border border-white/6 overflow-hidden">
+        <div>
+          <h2 className="text-[13px] font-medium text-[#b4b4be] uppercase tracking-wider mb-4">Dane dzienne</h2>
+          <div className="border border-[#232330] rounded-lg overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/6 hover:bg-transparent">
-                  <TableHead className="text-[#64748B]">Data</TableHead>
-                  <TableHead className="text-[#64748B] text-right">Min</TableHead>
-                  <TableHead className="text-[#64748B] text-right">Średnia</TableHead>
-                  <TableHead className="text-[#64748B] text-right">Max</TableHead>
-                  <TableHead className="text-[#64748B] text-right">Próbki</TableHead>
+                <TableRow className="border-[#232330] hover:bg-transparent">
+                  <TableHead className="text-[11px] text-[#6b6b7b] font-medium uppercase tracking-wider">Data</TableHead>
+                  <TableHead className="text-[11px] text-[#6b6b7b] font-medium uppercase tracking-wider text-right">Min</TableHead>
+                  <TableHead className="text-[11px] text-[#6b6b7b] font-medium uppercase tracking-wider text-right">Avg</TableHead>
+                  <TableHead className="text-[11px] text-[#6b6b7b] font-medium uppercase tracking-wider text-right">Max</TableHead>
+                  <TableHead className="text-[11px] text-[#6b6b7b] font-medium uppercase tracking-wider text-right">n</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {history.map((h) => (
-                  <TableRow key={h.recorded_date} className="border-white/6 hover:bg-white/3">
-                    <TableCell className="text-sm">{new Date(h.recorded_date).toLocaleDateString("pl-PL")}</TableCell>
-                    <TableCell className="text-right font-mono text-sm text-[#22C55E]">{h.min_price.toLocaleString("pl-PL")}</TableCell>
-                    <TableCell className="text-right font-mono text-sm">{h.avg_price.toLocaleString("pl-PL")}</TableCell>
-                    <TableCell className="text-right font-mono text-sm text-[#F59E0B]">{h.max_price.toLocaleString("pl-PL")}</TableCell>
-                    <TableCell className="text-right text-sm text-[#64748B]">{h.sample_count}</TableCell>
+                  <TableRow key={h.recorded_date} className="border-[#232330] hover:bg-[#1e1e26]/60">
+                    <TableCell className="text-[13px] text-[#b4b4be]">{new Date(h.recorded_date).toLocaleDateString("pl-PL")}</TableCell>
+                    <TableCell className="text-right font-mono text-[13px] text-[#16a34a] tabular-nums">{h.min_price.toLocaleString("pl-PL")}</TableCell>
+                    <TableCell className="text-right font-mono text-[13px] text-[#b4b4be] tabular-nums">{h.avg_price.toLocaleString("pl-PL")}</TableCell>
+                    <TableCell className="text-right font-mono text-[13px] text-[#d97706] tabular-nums">{h.max_price.toLocaleString("pl-PL")}</TableCell>
+                    <TableCell className="text-right text-[13px] text-[#4a4a5a] tabular-nums">{h.sample_count}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>

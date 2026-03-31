@@ -44,21 +44,21 @@ export function AlertForm({ onCreated }: AlertFormProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
-        render={<Button className="bg-[#3B82F6] hover:bg-[#2563EB] cursor-pointer" />}
+        render={<Button className="bg-[#e4e4ec] text-[#101014] hover:bg-[#d1d1db] text-[13px] font-medium cursor-pointer h-8 px-3" />}
       >
-        <Plus className="w-4 h-4 mr-2" /> Dodaj alert
+        <Plus className="w-3.5 h-3.5 mr-1.5" strokeWidth={2} /> Nowy alert
       </DialogTrigger>
-      <DialogContent className="bg-[#111118] border-white/6">
+      <DialogContent className="bg-[#18181e] border-[#232330]">
         <DialogHeader>
-          <DialogTitle className="font-mono">Nowy alert cenowy</DialogTitle>
+          <DialogTitle className="text-[15px] font-semibold text-[#e4e4ec]">Nowy alert cenowy</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 mt-2">
           <div>
-            <Label className="text-[#94A3B8] text-sm">Lotnisko wylotu</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Lotnisko wylotu</Label>
             <select
               value={origin}
               onChange={(e) => setOrigin(e.target.value)}
-              className="w-full mt-1 bg-[#0A0A0F] border border-white/6 rounded-lg px-3 py-2 text-sm cursor-pointer focus:border-[#3B82F6] focus:outline-none"
+              className="w-full mt-1.5 bg-[#101014] border border-[#232330] rounded-md px-3 py-2 text-[13px] cursor-pointer focus:border-[#6b6b7b] focus:outline-none text-[#b4b4be]"
             >
               {airports.map((a) => (
                 <option key={a.iata_code} value={a.iata_code}>
@@ -68,30 +68,34 @@ export function AlertForm({ onCreated }: AlertFormProps) {
             </select>
           </div>
           <div>
-            <Label className="text-[#94A3B8] text-sm">Cel</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Cel</Label>
             <select
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="w-full mt-1 bg-[#0A0A0F] border border-white/6 rounded-lg px-3 py-2 text-sm cursor-pointer focus:border-[#3B82F6] focus:outline-none"
+              className="w-full mt-1.5 bg-[#101014] border border-[#232330] rounded-md px-3 py-2 text-[13px] cursor-pointer focus:border-[#6b6b7b] focus:outline-none text-[#b4b4be]"
             >
-              <option value="BKK">BKK - Bangkok Suvarnabhumi</option>
-              <option value="DMK">DMK - Bangkok Don Mueang</option>
+              <option value="BKK">BKK - Suvarnabhumi</option>
+              <option value="DMK">DMK - Don Mueang</option>
             </select>
           </div>
           <div>
-            <Label className="text-[#94A3B8] text-sm">Maksymalna cena (PLN)</Label>
+            <Label className="text-[12px] text-[#6b6b7b]">Max cena (PLN)</Label>
             <Input
               type="number"
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
-              placeholder="np. 1500"
-              className="mt-1 bg-[#0A0A0F] border-white/6 focus:border-[#3B82F6]"
+              placeholder="1500"
+              className="mt-1.5 bg-[#101014] border-[#232330] focus:border-[#6b6b7b] text-[13px]"
               min={1}
               required
             />
           </div>
-          <Button type="submit" className="w-full bg-[#3B82F6] hover:bg-[#2563EB] cursor-pointer" disabled={saving}>
-            {saving ? "Zapisywanie..." : "Utwórz alert"}
+          <Button
+            type="submit"
+            className="w-full bg-[#e4e4ec] text-[#101014] hover:bg-[#d1d1db] text-[13px] font-medium cursor-pointer h-9"
+            disabled={saving}
+          >
+            {saving ? "Zapisywanie..." : "Utworz alert"}
           </Button>
         </form>
       </DialogContent>

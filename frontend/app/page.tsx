@@ -36,59 +36,66 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <h1 className="text-2xl font-bold font-mono">Dashboard</h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="space-y-8">
+        <div>
+          <div className="h-5 w-32 bg-[#1e1e26] rounded animate-pulse" />
+          <div className="h-3 w-48 bg-[#1e1e26] rounded animate-pulse mt-2" />
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="bg-[#111118] rounded-xl p-5 border border-white/6 animate-pulse h-28" />
+            <div key={i} className="space-y-2 animate-pulse">
+              <div className="h-3 w-16 bg-[#1e1e26] rounded" />
+              <div className="h-6 w-24 bg-[#1e1e26] rounded" />
+            </div>
           ))}
         </div>
-        <div className="bg-[#111118] rounded-xl p-6 border border-white/6 animate-pulse h-96" />
+        <div className="h-72 bg-[#1e1e26] rounded-lg animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold font-mono">Dashboard</h1>
+    <div className="space-y-10">
+      <div>
+        <h1 className="text-lg font-semibold text-[#e4e4ec]">Dashboard</h1>
+        <p className="text-[13px] text-[#6b6b7b] mt-0.5">Loty do Bangkoku z {scraperStatus?.routes_count ?? 0} lotnisk</p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
         <StatCard
           icon={TrendingDown}
-          label="Najniższa cena"
+          label="Najnizsza"
           value={cheapest > 0 ? `${cheapest.toLocaleString("pl-PL")} PLN` : "---"}
-          subtitle="BKK/DMK"
-          borderColor="#22C55E"
+          subtitle="BKK / DMK"
         />
         <StatCard
           icon={Plane}
-          label="Średnia cena"
+          label="Srednia"
           value={avgPrice > 0 ? `${avgPrice.toLocaleString("pl-PL")} PLN` : "---"}
-          subtitle={`${flights.length} lotów`}
-          borderColor="#3B82F6"
+          subtitle={`${flights.length} lotow`}
         />
         <StatCard
           icon={Bell}
-          label="Aktywne alerty"
+          label="Alerty"
           value={String(alertCount)}
-          borderColor="#F59E0B"
         />
         <StatCard
           icon={Map}
-          label="Skanowane trasy"
-          value={String(scraperStatus?.routes_count ?? 0)}
-          subtitle={scraperStatus?.is_running ? "Skanowanie..." : "Bezczynny"}
-          borderColor="#A855F7"
+          label="Status"
+          value={scraperStatus?.is_running ? "Aktywny" : "Idle"}
+          subtitle={scraperStatus?.is_running ? "Skanowanie..." : undefined}
         />
       </div>
 
-      <div className="bg-[#111118] rounded-xl p-6 border border-white/6">
-        <h2 className="text-lg font-semibold font-mono mb-4">Historia cen WAW → BKK</h2>
+      <div className="border-t border-[#232330] pt-8">
+        <div className="flex items-baseline justify-between mb-5">
+          <h2 className="text-[13px] font-medium text-[#b4b4be] uppercase tracking-wider">Historia cen WAW - BKK</h2>
+        </div>
         <PriceChart data={history} period={period} onPeriodChange={setPeriod} />
       </div>
 
-      <div className="bg-[#111118] rounded-xl p-6 border border-white/6">
-        <h2 className="text-lg font-semibold font-mono mb-4">Najtańsze loty</h2>
+      <div className="border-t border-[#232330] pt-8">
+        <h2 className="text-[13px] font-medium text-[#b4b4be] uppercase tracking-wider mb-5">Najtansze loty</h2>
         <FlightsTable flights={flights.slice(0, 20)} avgPrice={avgPrice} />
       </div>
     </div>

@@ -12,7 +12,7 @@ const firaSans = Fira_Sans({
 const firaCode = Fira_Code({
   variable: "--font-fira-code",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -27,9 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pl" className={`${firaSans.variable} ${firaCode.variable} h-full`}>
-      <body className="min-h-full flex bg-[#0A0A0F] text-[#E2E8F0] antialiased">
+      <body className="min-h-full flex bg-background text-foreground antialiased">
         <Sidebar />
-        <main className="flex-1 min-h-screen lg:ml-0 p-6 lg:p-8 max-w-[1400px]">
+        <main className="flex-1 min-h-screen lg:ml-0 px-6 py-8 lg:px-10 lg:py-10 max-w-[1280px]">
           {children}
         </main>
       </body>
